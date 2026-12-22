@@ -40,6 +40,16 @@
     .m3d-texto { color: var(--fc-crema); text-shadow: 0 2px 14px rgba(0,0,0,.55); }
     .m3d-texto strong, .m3d-puntos strong { color: var(--m3d-acento); font-weight: 600; }
     .m3d-puntos span { color: var(--fc-crema); }
+    /* "No vendemos cualquier fuet": cada punto en su tarjeta, más grande y legible */
+    #porque .m3d-puntos { gap: .9rem; max-width: 34rem; }
+    #porque .m3d-puntos li { grid-template-columns: 3.2rem 1fr; gap: .3rem 1.1rem; align-items: center; padding: 1.1rem 1.3rem;
+      border-radius: 1.1rem; background: rgba(15,11,8,.6); border: 1px solid color-mix(in srgb, var(--m3d-acento) 30%, transparent);
+      backdrop-filter: blur(10px); }
+    #porque .m3d-puntos li::before { grid-row: span 2; width: 3.2rem; height: 3.2rem; font-family: var(--m3d-fuente-titulos);
+      font-weight: 400; font-size: 1.25rem; background: var(--m3d-acento); color: var(--m3d-sobre-acento); border: 0; }
+    #porque .m3d-puntos strong { font-family: var(--m3d-fuente-titulos); font-weight: 400; text-transform: uppercase;
+      font-size: clamp(1.25rem, 1.8vw, 1.6rem); letter-spacing: .02em; line-height: 1.1; margin: 0; }
+    #porque .m3d-puntos span { opacity: 1; font-size: clamp(1rem, 1.2vw, 1.1rem); line-height: 1.45; }
     .m3d-seccion > .m3d-texto:not(.m3d-texto--grande) { border-left: 3px solid var(--m3d-acento); padding-left: 1rem; }
     .fc-faq p { color: var(--fc-crema); }
 
