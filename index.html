@@ -144,6 +144,18 @@
     .fc-faq details[open] summary::after { transform: rotate(45deg); }
     .fc-faq p { margin: .8rem 0 0; opacity: .85; }
 
+    /* Barra flotante del pack */
+    .fc-mipack { position: fixed; left: 50%; bottom: 1.1rem; z-index: 60; transform: translate(-50%, 160%); transition: transform .45s cubic-bezier(.2,.9,.3,1.2);
+      display: flex; align-items: center; gap: 1rem; padding: .55rem .6rem .55rem 1.2rem; border-radius: 99px; background: rgba(20,13,7,.92);
+      border: 1px solid var(--m3d-acento); box-shadow: 0 10px 40px rgba(0,0,0,.5); backdrop-filter: blur(12px); white-space: nowrap; }
+    .fc-mipack.visible { transform: translate(-50%, 0); }
+    .fc-mipack.salta { animation: fcSalta .45s ease; }
+    @keyframes fcSalta { 40% { transform: translate(-50%, -8px) scale(1.05); } }
+    .fc-mipack b { font-family: var(--m3d-fuente-titulos); font-weight: 400; font-size: 1.3rem; color: var(--m3d-acento); }
+    .fc-mipack span { font-size: .9rem; opacity: .85; }
+    .fc-mipack .m3d-boton { padding: .6rem 1.1rem; }
+    .fc-anadir { font-size: 1.05rem; padding: 1rem 1.7rem; }
+    @media (max-width: 760px) { .fc-mipack { gap: .6rem; padding-left: .9rem; } .fc-mipack span { display: none; } .fc-borrador { bottom: 5.2rem !important; } }
     .fc-borrador { position: fixed; left: 1rem; bottom: 1rem; z-index: 50; font-size: .75rem; padding: .35rem .7rem; border-radius: 99px;
       background: rgba(15,11,8,.8); border: 1px dashed var(--m3d-acento); color: var(--m3d-acento); }
     .m3d-cabecera__marca img { height: 2rem; width: auto; }
@@ -236,7 +248,10 @@
       <h2 class="m3d-reveal">Fuet de <em>trufa</em></h2>
       <p class="fc-sabor__lema m3d-reveal">El más elegante del club.</p>
       <p class="fc-sabor__desc m3d-reveal">Ese aroma profundo de <strong>trufa</strong> que llena la boca desde la primera rodaja. Saca unas lonchas y cualquier cena parece de restaurante.</p>
-      <div class="fc-maridaje m3d-reveal"><small>Ideal con</small><span>Vino tinto</span><span>Queso curado</span><span>Cena especial</span></div>Añadir al pack</button>
+      <div class="fc-maridaje m3d-reveal"><small>Ideal con</small><span>Vino tinto</span><span>Queso curado</span><span>Cena especial</span></div>
+      <div class="fc-sabor__fila m3d-reveal">
+        <span class="fc-sabor__precio">5,00 €</span>
+        <button class="m3d-boton fc-anadir" data-sabor-id="trufa">Añadir al pack</button>
       </div>
       <img class="fc-sabor__foto m3d-reveal" src="assets/trufa.jpg" alt="Fuet de trufa cortado en rodajas" loading="lazy">
     </section>
@@ -247,7 +262,10 @@
       <h2 class="m3d-reveal">Fuet de <em>tomate</em></h2>
       <p class="fc-sabor__lema m3d-reveal">Fresco y mediterráneo: el rey del picoteo.</p>
       <p class="fc-sabor__desc m3d-reveal">Todo el sabor del <strong>tomate</strong> en un fuet jugoso y curado sin prisas. Es el primero que desaparece de la tabla en el aperitivo.</p>
-      <div class="fc-maridaje m3d-reveal"><small>Ideal con</small><span>Pan con tomate</span><span>Cerveza fría</span><span>Aperitivo</span></div>Añadir al pack</button>
+      <div class="fc-maridaje m3d-reveal"><small>Ideal con</small><span>Pan con tomate</span><span>Cerveza fría</span><span>Aperitivo</span></div>
+      <div class="fc-sabor__fila m3d-reveal">
+        <span class="fc-sabor__precio">5,00 €</span>
+        <button class="m3d-boton fc-anadir" data-sabor-id="tomate">Añadir al pack</button>
       </div>
       <img class="fc-sabor__foto m3d-reveal" src="assets/tomate.jpg" alt="Fuet de tomate cortado en rodajas" loading="lazy">
     </section>
@@ -258,7 +276,10 @@
       <h2 class="m3d-reveal">Fuet de <em>ajo</em></h2>
       <p class="fc-sabor__lema m3d-reveal">Para los que no se andan con rodeos.</p>
       <p class="fc-sabor__desc m3d-reveal">Sabor potente a <strong>ajo</strong>, de los de toda la vida, que se queda contigo. El favorito de los que siempre piden «una rodaja más».</p>
-      <div class="fc-maridaje m3d-reveal"><small>Ideal con</small><span>Pan de pueblo</span><span>Vino tinto</span><span>Bocadillo</span></div>Añadir al pack</button>
+      <div class="fc-maridaje m3d-reveal"><small>Ideal con</small><span>Pan de pueblo</span><span>Vino tinto</span><span>Bocadillo</span></div>
+      <div class="fc-sabor__fila m3d-reveal">
+        <span class="fc-sabor__precio">5,00 €</span>
+        <button class="m3d-boton fc-anadir" data-sabor-id="ajo">Añadir al pack</button>
       </div>
       <img class="fc-sabor__foto m3d-reveal" src="assets/ajo.jpg" alt="Fuet de ajo cortado en rodajas" loading="lazy">
     </section>
@@ -269,7 +290,10 @@
       <h2 class="m3d-reveal">Fuet de <em>chimichurri</em></h2>
       <p class="fc-sabor__lema m3d-reveal">Un viaje directo a la parrilla.</p>
       <p class="fc-sabor__desc m3d-reveal">Hierbas, especias y el toque argentino del <strong>chimichurri</strong> en cada rodaja. Diferente, fresco y muy difícil de dejar.</p>
-      <div class="fc-maridaje m3d-reveal"><small>Ideal con</small><span>Barbacoa</span><span>Cerveza</span><span>Tapeo con amigos</span></div>Añadir al pack</button>
+      <div class="fc-maridaje m3d-reveal"><small>Ideal con</small><span>Barbacoa</span><span>Cerveza</span><span>Tapeo con amigos</span></div>
+      <div class="fc-sabor__fila m3d-reveal">
+        <span class="fc-sabor__precio">5,00 €</span>
+        <button class="m3d-boton fc-anadir" data-sabor-id="chimichurri">Añadir al pack</button>
       </div>
       <img class="fc-sabor__foto m3d-reveal" src="assets/chimichurri.jpg" alt="Fuet de chimichurri cortado en rodajas" loading="lazy">
     </section>
@@ -280,7 +304,10 @@
       <h2 class="m3d-reveal">Fuet de <em>finas hierbas</em></h2>
       <p class="fc-sabor__lema m3d-reveal">Aroma de monte en cada rodaja.</p>
       <p class="fc-sabor__desc m3d-reveal">Una mezcla de <strong>hierbas aromáticas</strong> que perfuma sin tapar el sabor del fuet. Suave, natural y fácil de querer para toda la familia.</p>
-      <div class="fc-maridaje m3d-reveal"><small>Ideal con</small><span>Vino blanco</span><span>Picnic</span><span>Tabla de embutidos</span></div>Añadir al pack</button>
+      <div class="fc-maridaje m3d-reveal"><small>Ideal con</small><span>Vino blanco</span><span>Picnic</span><span>Tabla de embutidos</span></div>
+      <div class="fc-sabor__fila m3d-reveal">
+        <span class="fc-sabor__precio">5,00 €</span>
+        <button class="m3d-boton fc-anadir" data-sabor-id="hierbas">Añadir al pack</button>
       </div>
       <img class="fc-sabor__foto m3d-reveal" src="assets/finas-hierbas.jpg" alt="Fuet de finas hierbas cortado en rodajas" loading="lazy">
     </section>
@@ -291,7 +318,10 @@
       <h2 class="m3d-reveal">Fuet de <em>barbacoa</em></h2>
       <p class="fc-sabor__lema m3d-reveal">Ahumado, intenso y con carácter.</p>
       <p class="fc-sabor__desc m3d-reveal">El sabor <strong>ahumado</strong> de la barbacoa en un fuet curado: tostado, con un punto dulce y mucha fuerza. Para los que buscan algo potente.</p>
-      <div class="fc-maridaje m3d-reveal"><small>Ideal con</small><span>Cerveza tostada</span><span>Partido en el sofá</span><span>Picoteo</span></div>Añadir al pack</button>
+      <div class="fc-maridaje m3d-reveal"><small>Ideal con</small><span>Cerveza tostada</span><span>Partido en el sofá</span><span>Picoteo</span></div>
+      <div class="fc-sabor__fila m3d-reveal">
+        <span class="fc-sabor__precio">5,00 €</span>
+        <button class="m3d-boton fc-anadir" data-sabor-id="barbacoa">Añadir al pack</button>
       </div>
       <img class="fc-sabor__foto m3d-reveal" src="assets/barbacoa.jpg" alt="Fuet de barbacoa cortado en rodajas" loading="lazy">
     </section>
@@ -302,7 +332,10 @@
       <h2 class="m3d-reveal">Fuet de <em>queso de cabra</em></h2>
       <p class="fc-sabor__lema m3d-reveal">Suave, cremoso y peligrosamente adictivo.</p>
       <p class="fc-sabor__desc m3d-reveal">La cremosidad del <strong>queso de cabra</strong> con el fuet de siempre. Convence hasta al que dice que «a mí solo me gusta el normal».</p>
-      <div class="fc-maridaje m3d-reveal"><small>Ideal con</small><span>Vino blanco</span><span>Mermelada</span><span>Tabla de quesos</span></div>Añadir al pack</button>
+      <div class="fc-maridaje m3d-reveal"><small>Ideal con</small><span>Vino blanco</span><span>Mermelada</span><span>Tabla de quesos</span></div>
+      <div class="fc-sabor__fila m3d-reveal">
+        <span class="fc-sabor__precio">5,00 €</span>
+        <button class="m3d-boton fc-anadir" data-sabor-id="queso">Añadir al pack</button>
       </div>
       <img class="fc-sabor__foto m3d-reveal" src="assets/queso-cabra.jpg" alt="Fuet de queso de cabra cortado en rodajas" loading="lazy">
     </section>
@@ -313,7 +346,10 @@
       <h2 class="m3d-reveal">Fuet de <em>cebolla</em></h2>
       <p class="fc-sabor__lema m3d-reveal">Dulce y sabroso: el fichaje del vermut.</p>
       <p class="fc-sabor__desc m3d-reveal">El dulzor de la <strong>cebolla</strong> con el punto salado del curado. Un equilibrio que engancha y siempre pide otra rodaja.</p>
-      <div class="fc-maridaje m3d-reveal"><small>Ideal con</small><span>Vermut</span><span>Encurtidos</span><span>Domingo al mediodía</span></div>Añadir al pack</button>
+      <div class="fc-maridaje m3d-reveal"><small>Ideal con</small><span>Vermut</span><span>Encurtidos</span><span>Domingo al mediodía</span></div>
+      <div class="fc-sabor__fila m3d-reveal">
+        <span class="fc-sabor__precio">5,00 €</span>
+        <button class="m3d-boton fc-anadir" data-sabor-id="cebolla">Añadir al pack</button>
       </div>
       <img class="fc-sabor__foto m3d-reveal" src="assets/cebolla.jpg" alt="Fuet de cebolla cortado en rodajas" loading="lazy">
     </section>
@@ -324,7 +360,10 @@
       <h2 class="m3d-reveal">Fuet de <em>Tex-Mex</em></h2>
       <p class="fc-sabor__lema m3d-reveal">Especiado y con su punto de picante.</p>
       <p class="fc-sabor__desc m3d-reveal">Especias de estilo mexicano y un <strong>picante</strong> que se nota sin quemar. Para animar el picoteo y sorprender a la mesa.</p>
-      <div class="fc-maridaje m3d-reveal"><small>Ideal con</small><span>Cerveza</span><span>Nachos</span><span>Noche de amigos</span></div>Añadir al pack</button>
+      <div class="fc-maridaje m3d-reveal"><small>Ideal con</small><span>Cerveza</span><span>Nachos</span><span>Noche de amigos</span></div>
+      <div class="fc-sabor__fila m3d-reveal">
+        <span class="fc-sabor__precio">5,00 €</span>
+        <button class="m3d-boton fc-anadir" data-sabor-id="texmex">Añadir al pack</button>
       </div>
       <img class="fc-sabor__foto m3d-reveal" src="assets/tex-mex.jpg" alt="Fuet de tex-mex cortado en rodajas" loading="lazy">
     </section>
@@ -419,6 +458,8 @@
     <div>Fuet Club · <a href="tel:600000000">600 000 000</a> · <a href="mailto:hola@fuetclub.es">hola@fuetclub.es</a> · Atención 24 h</div>
   </footer>
 
+  <div class="fc-mipack" id="fc-mipack" role="status" aria-live="polite"><b id="fc-mipack-n">0 fuets</b><span id="fc-mipack-txt"></span><a class="m3d-boton" href="#pack">Ver mi pack</a></div>
+
   <div class="fc-borrador">Borrador · contacto de ejemplo</div>
 
   <script>
@@ -440,15 +481,21 @@
         : n < 10 ? `${n} fuets · con ${10 - n} más llegas a 10 por 40 € y envío gratis` : `${n} fuets a 4 € · envío gratis 🎉`;
       if (n === 9) nota = '¡Por el mismo precio te llevas 10! Añade uno más';
       document.getElementById('fc-nota').textContent = nota;
+      const mp = document.getElementById('fc-mipack');
+      mp.classList.toggle('visible', n > 0);
+      document.getElementById('fc-mipack-n').textContent = `${n} fuet${n === 1 ? '' : 's'} · ${eur(p)}`;
+      document.getElementById('fc-mipack-txt').textContent = n < 6 ? `${6 - n} más y tienes el pack de 6 a 25 €` : n < 10 ? `${10 - n} más: 10 por 40 € y envío gratis` : 'Envío gratis 🎉';
       const lista = SABORES.filter(s => cant[s.id]).map(s => `${cant[s.id]} x Fuet de ${s.nombre}`).join('\n');
       document.getElementById('fc-pedir').href = `https://wa.me/${TEL}?text=${encodeURIComponent('Hola Fuet Club, quiero este pack:\n' + lista + '\nTotal: ' + eur(p))}`;
     }
     chips.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const id = b.closest('.fc-chip').dataset.id;
       cant[id] = Math.max(0, cant[id] + Number(b.dataset.d)); pinta(); });
     document.querySelectorAll('.fc-anadir').forEach(b => b.addEventListener('click', () => {
-      cant[b.dataset.saborId]++; pinta(); b.classList.add('ok'); b.textContent = '✓ Añadido (' + cant[b.dataset.saborId] + ')';
+      cant[b.dataset.saborId]++; pinta(); b.classList.add('ok'); const mp2 = document.getElementById('fc-mipack'); mp2.classList.remove('salta'); void mp2.offsetWidth; mp2.classList.add('salta'); b.textContent = '✓ Añadido (' + cant[b.dataset.saborId] + ')';
       setTimeout(() => { b.classList.remove('ok'); b.textContent = 'Añadir al pack'; }, 1600); }));
     pinta();
+    // la barra del pack se esconde mientras estás en el configurador
+    new IntersectionObserver(([e]) => document.getElementById('fc-mipack').style.visibility = e.isIntersecting ? 'hidden' : '', { threshold: 0.25 }).observe(document.getElementById('pack'));
     // color de fondo según el sabor en pantalla
     const raiz = document.documentElement;
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) raiz.style.setProperty('--sabor', e.target.dataset.sabor); }), { rootMargin: '-45% 0px -45% 0px' });
