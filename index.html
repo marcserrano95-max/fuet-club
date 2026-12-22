@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fuet Club — Fuets de sabores artesanales</title>
+  <meta name="description" content="Fuets de sabores artesanales de Vic y Girona: trufa, tomate, ajo, chimichurri, finas hierbas, barbacoa, queso de cabra, cebolla y Tex-Mex. 6 fuets 25 €, 10 fuets 40 € con envío gratis.">
+  <meta name="theme-color" content="#0f0b08">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Jost:wght@400;600&display=swap" rel="stylesheet">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/",
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.0/index.js",
+      "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.15.0/ScrollTrigger.js",
+      "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.mjs"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="motor-3d/motor3d.css">
+  <style>
+    :root {
+      --m3d-fondo: #0f0b08;
+      --m3d-texto: #f6efe3;
+      --m3d-acento: #d9a441;
+      --m3d-sobre-acento: #140d07;
+      --m3d-fuente: "Jost", system-ui, sans-serif;
+      --m3d-fuente-titulos: "Anton", "Jost", sans-serif;
+      --sabor: #d9a441;
+    }
+    h1, h2, h3 { font-weight: 400; letter-spacing: .01em; text-transform: uppercase; }
+
+    /* Luz de fondo que cambia de color con cada sabor (va detrás del 3D) */
+    .fc-glow { position: fixed; inset: -10%; z-index: -1; pointer-events: none; transition: background 1.2s ease;
+      background: radial-gradient(ellipse 50% 45% at 72% 48%, color-mix(in srgb, var(--sabor) 34%, transparent), transparent 70%),
+                  radial-gradient(ellipse 40% 35% at 18% 80%, color-mix(in srgb, var(--sabor) 14%, transparent), transparent 70%); }
+
+    /* PORTADA con vídeo a sangre */
+    .fc-hero { min-height: 100svh; }
+    .fc-hero__video { position: absolute; z-index: -1; top: 0; left: 50%; transform: translateX(-50%);
+      width: 100vw; height: 100%; object-fit: cover; max-width: none !important; justify-self: auto !important; }
+    .fc-hero__velo { position: absolute; z-index: -1; top: 0; left: 50%; transform: translateX(-50%); width: 100vw; height: 100%;
+      max-width: none !important; justify-self: auto !important;
+      background: linear-gradient(180deg, rgba(15,11,8,.35) 0%, rgba(15,11,8,.15) 40%, rgba(15,11,8,.92) 100%); }
+    .fc-hero .m3d-titulo--xl { font-size: clamp(3rem, 9vw, 8rem); line-height: .92; }
+    .fc-oferta { display: inline-flex; gap: .6rem; flex-wrap: wrap; justify-content: center; margin: 0 0 1.4rem; }
+    .fc-oferta span { border: 1px solid color-mix(in srgb, var(--m3d-acento) 70%, transparent); color: var(--m3d-acento);
+      padding: .35rem .9rem; border-radius: 99px; font-weight: 600; font-size: .9rem; backdrop-filter: blur(6px); background: rgba(15,11,8,.35); }
+
+    /* Cinta de sabores (marquee) */
+    .fc-cinta { position: absolute; z-index: 2; left: 50%; bottom: 1.2rem; width: 112vw; overflow: hidden; background: var(--m3d-acento);
+      color: var(--m3d-sobre-acento); transform: translateX(-50%) rotate(-2deg); padding: .8rem 0; max-width: none !important; }
+    .fc-hero { padding-bottom: clamp(7rem, 16vh, 10rem) !important; }
+    .fc-hero .m3d-pista { display: none; }
+    .fc-cinta__pista { display: flex; gap: 2.5rem; width: max-content; animation: fcCinta 28s linear infinite;
+      font-family: var(--m3d-fuente-titulos); font-size: clamp(1.3rem, 2.6vw, 2.1rem); text-transform: uppercase; white-space: nowrap; }
+    .fc-cinta__pista span::after { content: "✦"; margin-left: 2.5rem; font-size: .7em; }
+    @keyframes fcCinta { to { transform: translateX(-50%); } }
+
+    /* Desfile de sabores */
+    .fc-sabor { min-height: 92vh; overflow: hidden; }
+    .fc-sabor__fondo { position: absolute; z-index: -1; top: 50%; transform: translateY(-50%); pointer-events: none;
+      font-family: var(--m3d-fuente-titulos); text-transform: uppercase; font-size: clamp(5rem, 17vw, 16rem); line-height: .85;
+      color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--sabor) 55%, transparent); white-space: nowrap; opacity: .55; }
+    .m3d-seccion--izq .fc-sabor__fondo { left: 2vw; }
+    .m3d-seccion--der .fc-sabor__fondo { right: 2vw; }
+    .fc-sabor__num { font-family: var(--m3d-fuente-titulos); font-size: 1.1rem; color: var(--sabor); letter-spacing: .2em; }
+    .fc-sabor h2 { font-size: clamp(2.6rem, 6vw, 5.2rem); margin: .2em 0 .3em; }
+    .fc-sabor h2 em { font-style: normal; color: var(--sabor); }
+    .fc-sabor__fila { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.2rem; }
+    .fc-sabor__precio { font-family: var(--m3d-fuente-titulos); font-size: 2.2rem; }
+    .fc-sabor__foto { margin-top: 1.4rem; width: min(100%, 22rem); aspect-ratio: 3/2; object-fit: cover; border-radius: 1.2rem;
+      border: 1px solid color-mix(in srgb, var(--sabor) 45%, transparent); }
+    .fc-anadir { cursor: pointer; border: 0; }
+    .fc-anadir.ok { background: #3f7d3a; color: #fff; }
+
+    /* Arma tu pack */
+    .fc-builder { width: 100%; }
+    .fc-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: .9rem; margin: 1.6rem 0; text-align: left; }
+    .fc-chip { display: grid; grid-template-columns: 3.2rem 1fr; gap: .2rem .7rem; align-items: center; padding: .6rem; border-radius: 1rem;
+      background: rgba(246,239,227,.05); border: 1px solid rgba(246,239,227,.1); backdrop-filter: blur(10px); transition: border-color .3s, transform .3s; }
+    .fc-chip.activo { border-color: var(--m3d-acento); transform: translateY(-3px); }
+    .fc-chip img { grid-row: span 2; width: 3.2rem; height: 3.2rem; border-radius: .7rem; object-fit: cover; }
+    .fc-chip strong { font-size: .95rem; line-height: 1.1; }
+    .fc-ctrl { display: flex; align-items: center; gap: .5rem; }
+    .fc-ctrl button { width: 1.8rem; height: 1.8rem; border-radius: 50%; border: 1px solid rgba(246,239,227,.25); background: transparent;
+      color: inherit; font-size: 1.1rem; cursor: pointer; line-height: 1; }
+    .fc-ctrl button:hover { border-color: var(--m3d-acento); color: var(--m3d-acento); }
+    .fc-ctrl output { min-width: 1.2rem; text-align: center; font-weight: 600; }
+    .fc-resumen { display: grid; gap: .9rem; padding: 1.3rem 1.5rem; border-radius: 1.3rem; background: rgba(15,11,8,.7);
+      border: 1px solid color-mix(in srgb, var(--m3d-acento) 40%, transparent); backdrop-filter: blur(12px); }
+    .fc-barra { height: .6rem; border-radius: 99px; background: rgba(246,239,227,.1); overflow: hidden; position: relative; }
+    .fc-barra i { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, #a8701a, var(--m3d-acento)); transition: width .5s cubic-bezier(.2,.9,.3,1.2); }
+    .fc-hitos { display: flex; justify-content: space-between; font-size: .85rem; opacity: .75; }
+    .fc-total { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .fc-total b { font-family: var(--m3d-fuente-titulos); font-size: 2.4rem; font-weight: 400; }
+    .fc-total small { display: block; opacity: .75; }
+
+    /* Packs */
+    .fc-packs { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1rem; margin-top: 1.4rem; }
+    .fc-packs .m3d-tarjeta h3 { font-size: 1.35rem; margin-bottom: .3em; }
+    .fc-packs .m3d-tarjeta p { font-size: .95rem; opacity: .8; margin-bottom: .6em; }
+    .fc-sello { display: inline-block; font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--m3d-sobre-acento); background: var(--m3d-acento); padding: .2rem .55rem; border-radius: 99px; margin-bottom: .6rem; }
+
+    /* Preguntas */
+    .fc-faq { text-align: left; display: grid; gap: .7rem; width: 100%; max-width: 46rem; }
+    .fc-faq details { border-radius: 1rem; background: rgba(246,239,227,.05); border: 1px solid rgba(246,239,227,.1); padding: 1rem 1.2rem; backdrop-filter: blur(8px); }
+    .fc-faq summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+    .fc-faq summary::after { content: "+"; color: var(--m3d-acento); font-size: 1.3rem; transition: transform .3s; }
+    .fc-faq details[open] summary::after { transform: rotate(45deg); }
+    .fc-faq p { margin: .8rem 0 0; opacity: .85; }
+
+    .fc-borrador { position: fixed; left: 1rem; bottom: 1rem; z-index: 50; font-size: .75rem; padding: .35rem .7rem; border-radius: 99px;
+      background: rgba(15,11,8,.8); border: 1px dashed var(--m3d-acento); color: var(--m3d-acento); }
+    .m3d-cabecera__marca img { height: 2rem; width: auto; }
+    .m3d-cabecera__marca span { display: none; }
+
+    @media (max-width: 760px) {
+      .fc-sabor__fondo { font-size: 5.5rem; top: 30%; left: 50% !important; right: auto !important; transform: translate(-50%, -50%); }
+      .fc-sabor__foto { display: none; }
+      .fc-chips { grid-template-columns: 1fr 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { .fc-cinta__pista { animation: none; } }
+  </style>
+</head>
+<body>
+  <div class="fc-glow" aria-hidden="true"></div>
+
+  <div class="m3d-intro" aria-hidden="true">
+    <img src="assets/logo.png" alt="">
+  </div>
+
+  <header class="m3d-cabecera">
+    <a class="m3d-cabecera__marca" href="#inicio">
+      <img src="assets/logo.png" alt="Fuet Club">
+      <span>Fuet Club</span>
+    </a>
+    <a class="m3d-boton" href="#pack">Arma tu pack</a>
+  </header>
+
+  <canvas id="escena3d"></canvas>
+
+  <main data-motor3d
+        data-modelo="assets/producto.glb"
+        data-acento="#d9a441"
+        data-fondo="#0f0b08"
+        data-giro="vaiven"
+        data-poster="assets/poster.png"
+        data-objetos='[
+          {"id":"logo","tipo":"logo","src":"assets/logo.png","fondo":"transparente"},
+          {"id":"trufa","tipo":"glb","src":"assets/sabores/trufa.glb"},
+          {"id":"tomate","tipo":"glb","src":"assets/sabores/tomate.glb"},
+          {"id":"ajo","tipo":"glb","src":"assets/sabores/ajo.glb"},
+          {"id":"chimichurri","tipo":"glb","src":"assets/sabores/chimichurri.glb"},
+          {"id":"hierbas","tipo":"glb","src":"assets/sabores/finas-hierbas.glb"},
+          {"id":"barbacoa","tipo":"glb","src":"assets/sabores/barbacoa.glb"},
+          {"id":"queso","tipo":"glb","src":"assets/sabores/queso-cabra.glb"},
+          {"id":"cebolla","tipo":"glb","src":"assets/sabores/cebolla.glb"},
+          {"id":"texmex","tipo":"glb","src":"assets/sabores/tex-mex.glb"},
+          {"id":"ambiente","tipo":"particulas","cantidad":120,"tamano":0.06}
+        ]'>
+
+    <!-- 1 · PORTADA: vídeo cinematográfico a sangre; el fuet 3D espera fuera de cuadro -->
+    <section id="inicio" class="m3d-seccion m3d-seccion--centro m3d-seccion--hero fc-hero" data-sabor="#d9a441"
+             data-3d='{"rot":[0,0,-12],"pos":[0,3.2,0],"escala":0.6,"cam":[0,0,6.6],"mira":[0,0,0],"opacidad":0,"luz":1.1,
+                       "objetos":{"ambiente":{"opacidad":0.35}}}'>
+      <video class="fc-hero__video" src="assets/portada.mp4" poster="assets/bodegon-1.jpg" autoplay muted loop playsinline preload="auto"></video>
+      <div class="fc-hero__velo" aria-hidden="true"></div>
+      <div class="m3d-hero-entra">
+        <span class="m3d-etiqueta">Fuets de sabores artesanales</span>
+        <h1 class="m3d-titulo m3d-titulo--xl m3d-split">1 solo sabor no es suficiente</h1>
+        <div class="fc-oferta"><span>6 fuets · 25 €</span><span>10 fuets · 40 € + envío gratis</span></div>
+        <div class="m3d-botones">
+          <a class="m3d-boton m3d-pulso" href="#sabores">Descubre los sabores</a>
+          <a class="m3d-boton m3d-boton--fantasma" href="#pack">Arma tu pack</a>
+        </div>
+      </div>
+      <div class="m3d-pista">Desliza</div>
+
+      <div class="fc-cinta" aria-hidden="true">
+        <div class="fc-cinta__pista">
+          <span>Trufa</span><span>Tomate</span><span>Ajo</span><span>Chimichurri</span><span>Finas hierbas</span><span>Barbacoa</span><span>Queso de cabra</span><span>Cebolla</span><span>Tex-Mex</span>
+          <span>Trufa</span><span>Tomate</span><span>Ajo</span><span>Chimichurri</span><span>Finas hierbas</span><span>Barbacoa</span><span>Queso de cabra</span><span>Cebolla</span><span>Tex-Mex</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · ORIGEN: aparece el fuet clásico en 3D -->
+    <section id="origen" class="m3d-seccion m3d-seccion--izq" data-sabor="#d9a441"
+             data-3d='{"rot":[8,25,-18],"pos":[1.35,0,0],"escala":1.05,"cam":[0,0.1,6],"opacidad":1,"arco":0.6,
+                       "objetos":{"logo":{"pos":[2.2,1.35,-0.8],"rot":[0,-20,0],"escala":0.42,"opacidad":1},"ambiente":{"opacidad":0.5}}}'>
+      <span class="m3d-etiqueta m3d-reveal">Bienvenido, FuetLover</span>
+      <h2 class="m3d-titulo m3d-reveal">El fuet de siempre, con otro carácter</h2>
+      <p class="m3d-texto m3d-reveal">Elaborado en las casas de maestros artesanos de Vic y Girona, la cuna del fuet: carnes seleccionadas, especias naturales y los tiempos de curación de toda la vida. Lo nuevo son los sabores.</p>
+      <p class="m3d-texto m3d-reveal">Más de 25 sabores. Sabores únicos, texturas perfectas, para amantes de la buena mesa.</p>
+      <div class="m3d-botones m3d-reveal"><a class="m3d-boton" href="#sabores">Ver los sabores</a></div>
+    </section>
+    <section id="sabores" class="m3d-seccion m3d-seccion--der fc-sabor" data-sabor="#8a7356" style="--sabor:#8a7356"
+             data-3d='{"opacidad": 0, "pos": [-1.35, 2.8, -1], "escala": 0.7, "rot": [30, 200, 0], "objetos": {"trufa": {"pos": [-1.35, 0, 0.2], "rot": [10, -25, 18], "escala": 0.95, "opacidad": 1}, "logo": {"opacidad": 0}}}'>
+      <div class="fc-sabor__fondo" aria-hidden="true">Trufa</div>
+      <span class="fc-sabor__num m3d-reveal">SABOR 01 / 09</span>
+      <h2 class="m3d-reveal">Fuet de <em>trufa</em></h2>
+      <p class="m3d-texto m3d-texto--grande m3d-reveal">El más elegante del club. Para paladares que lo quieren todo.</p>
+      <div class="fc-sabor__fila m3d-reveal">
+        <span class="fc-sabor__precio">5,00 €</span>
+        <button class="m3d-boton fc-anadir" data-sabor-id="trufa">Añadir al pack</button>
+      </div>
+      <img class="fc-sabor__foto m3d-reveal" src="assets/trufa.jpg" alt="Fuet de trufa cortado en rodajas" loading="lazy">
+    </section>
+    <section class="m3d-seccion m3d-seccion--izq fc-sabor" data-sabor="#d0402f" style="--sabor:#d0402f"
+             data-3d='{"opacidad": 0, "pos": [1.35, 2.8, -1], "escala": 0.7, "objetos": {"tomate": {"pos": [1.35, 0, 0.2], "rot": [10, 25, -18], "escala": 0.95, "opacidad": 1}, "trufa": {"pos": [-0.27, -2.6, -1], "rot": [40, 180, 0], "escala": 0.7, "opacidad": 0}}}'>
+      <div class="fc-sabor__fondo" aria-hidden="true">Tomate</div>
+      <span class="fc-sabor__num m3d-reveal">SABOR 02 / 09</span>
+      <h2 class="m3d-reveal">Fuet de <em>tomate</em></h2>
+      <p class="m3d-texto m3d-texto--grande m3d-reveal">Fresco y mediterráneo: el rey del picoteo.</p>
+      <div class="fc-sabor__fila m3d-reveal">
+        <span class="fc-sabor__precio">5,00 €</span>
+        <button class="m3d-boton fc-anadir" data-sabor-id="tomate">Añadir al pack</button>
+      </div>
+      <img class="fc-sabor__foto m3d-reveal" src="assets/tomate.jpg" alt="Fuet de tomate cortado en rodajas" loading="lazy">
+    </section>
+    <section class="m3d-seccion m3d-seccion--der fc-sabor" data-sabor="#e2b85c" style="--sabor:#e2b85c"
+             data-3d='{"opacidad": 0, "pos": [-1.35, 2.8, -1], "escala": 0.7, "objetos": {"ajo": {"pos": [-1.35, 0, 0.2], "rot": [10, -25, 18], "escala": 0.95, "opacidad": 1}, "tomate": {"pos": [0.27, -2.6, -1], "rot": [40, 180, 0], "escala": 0.7, "opacidad": 0}}}'>
+      <div class="fc-sabor__fondo" aria-hidden="true">Ajo</div>
+      <span class="fc-sabor__num m3d-reveal">SABOR 03 / 09</span>
+      <h2 class="m3d-reveal">Fuet de <em>ajo</em></h2>
+      <p class="m3d-texto m3d-texto--grande m3d-reveal">Para los que no se andan con rodeos.</p>
+      <div class="fc-sabor__fila m3d-reveal">
+        <span class="fc-sabor__precio">5,00 €</span>
+        <button class="m3d-boton fc-anadir" data-sabor-id="ajo">Añadir al pack</button>
+      </div>
+      <img class="fc-sabor__foto m3d-reveal" src="assets/ajo.jpg" alt="Fuet de ajo cortado en rodajas" loading="lazy">
+    </section>
+    <section class="m3d-seccion m3d-seccion--izq fc-sabor" data-sabor="#5f8f35" style="--sabor:#5f8f35"
+             data-3d='{"opacidad": 0, "pos": [1.35, 2.8, -1], "escala": 0.7, "objetos": {"chimichurri": {"pos": [1.35, 0, 0.2], "rot": [10, 25, -18], "escala": 0.95, "opacidad": 1}, "ajo": {"pos": [-0.27, -2.6, -1], "rot": [40, 180, 0], "escala": 0.7, "opacidad": 0}}}'>
+      <div class="fc-sabor__fondo" aria-hidden="true">Chimichurri</div>
+      <span class="fc-sabor__num m3d-reveal">SABOR 04 / 09</span>
+      <h2 class="m3d-reveal">Fuet de <em>chimichurri</em></h2>
+      <p class="m3d-texto m3d-texto--grande m3d-reveal">Un viaje directo a la parrilla.</p>
+      <div class="fc-sabor__fila m3d-reveal">
+        <span class="fc-sabor__precio">5,00 €</span>
+        <button class="m3d-boton fc-anadir" data-sabor-id="chimichurri">Añadir al pack</button>
+      </div>
+      <img class="fc-sabor__foto m3d-reveal" src="assets/chimichurri.jpg" alt="Fuet de chimichurri cortado en rodajas" loading="lazy">
+    </section>
+    <section class="m3d-seccion m3d-seccion--der fc-sabor" data-sabor="#7d9a45" style="--sabor:#7d9a45"
+             data-3d='{"opacidad": 0, "pos": [-1.35, 2.8, -1], "escala": 0.7, "objetos": {"hierbas": {"pos": [-1.35, 0, 0.2], "rot": [10, -25, 18], "escala": 0.95, "opacidad": 1}, "chimichurri": {"pos": [0.27, -2.6, -1], "rot": [40, 180, 0], "escala": 0.7, "opacidad": 0}}}'>
+      <div class="fc-sabor__fondo" aria-hidden="true">Finas hierbas</div>
+      <span class="fc-sabor__num m3d-reveal">SABOR 05 / 09</span>
+      <h2 class="m3d-reveal">Fuet de <em>finas hierbas</em></h2>
+      <p class="m3d-texto m3d-texto--grande m3d-reveal">Aroma de monte en cada rodaja.</p>
+      <div class="fc-sabor__fila m3d-reveal">
+        <span class="fc-sabor__precio">5,00 €</span>
+        <button class="m3d-boton fc-anadir" data-sabor-id="hierbas">Añadir al pack</button>
+      </div>
+      <img class="fc-sabor__foto m3d-reveal" src="assets/finas-hierbas.jpg" alt="Fuet de finas hierbas cortado en rodajas" loading="lazy">
+    </section>
+    <section class="m3d-seccion m3d-seccion--izq fc-sabor" data-sabor="#a8431f" style="--sabor:#a8431f"
+             data-3d='{"opacidad": 0, "pos": [1.35, 2.8, -1], "escala": 0.7, "objetos": {"barbacoa": {"pos": [1.35, 0, 0.2], "rot": [10, 25, -18], "escala": 0.95, "opacidad": 1}, "hierbas": {"pos": [-0.27, -2.6, -1], "rot": [40, 180, 0], "escala": 0.7, "opacidad": 0}}}'>
+      <div class="fc-sabor__fondo" aria-hidden="true">Barbacoa</div>
+      <span class="fc-sabor__num m3d-reveal">SABOR 06 / 09</span>
+      <h2 class="m3d-reveal">Fuet de <em>barbacoa</em></h2>
+      <p class="m3d-texto m3d-texto--grande m3d-reveal">Ahumado, intenso y con carácter.</p>
+      <div class="fc-sabor__fila m3d-reveal">
+        <span class="fc-sabor__precio">5,00 €</span>
+        <button class="m3d-boton fc-anadir" data-sabor-id="barbacoa">Añadir al pack</button>
+      </div>
+      <img class="fc-sabor__foto m3d-reveal" src="assets/barbacoa.jpg" alt="Fuet de barbacoa cortado en rodajas" loading="lazy">
+    </section>
+    <section class="m3d-seccion m3d-seccion--der fc-sabor" data-sabor="#e9dfc2" style="--sabor:#e9dfc2"
+             data-3d='{"opacidad": 0, "pos": [-1.35, 2.8, -1], "escala": 0.7, "objetos": {"queso": {"pos": [-1.35, 0, 0.2], "rot": [10, -25, 18], "escala": 0.95, "opacidad": 1}, "barbacoa": {"pos": [0.27, -2.6, -1], "rot": [40, 180, 0], "escala": 0.7, "opacidad": 0}}}'>
+      <div class="fc-sabor__fondo" aria-hidden="true">Queso de cabra</div>
+      <span class="fc-sabor__num m3d-reveal">SABOR 07 / 09</span>
+      <h2 class="m3d-reveal">Fuet de <em>queso de cabra</em></h2>
+      <p class="m3d-texto m3d-texto--grande m3d-reveal">Suave, cremoso y peligrosamente adictivo.</p>
+      <div class="fc-sabor__fila m3d-reveal">
+        <span class="fc-sabor__precio">5,00 €</span>
+        <button class="m3d-boton fc-anadir" data-sabor-id="queso">Añadir al pack</button>
+      </div>
+      <img class="fc-sabor__foto m3d-reveal" src="assets/queso-cabra.jpg" alt="Fuet de queso de cabra cortado en rodajas" loading="lazy">
+    </section>
+    <section class="m3d-seccion m3d-seccion--izq fc-sabor" data-sabor="#b5688c" style="--sabor:#b5688c"
+             data-3d='{"opacidad": 0, "pos": [1.35, 2.8, -1], "escala": 0.7, "objetos": {"cebolla": {"pos": [1.35, 0, 0.2], "rot": [10, 25, -18], "escala": 0.95, "opacidad": 1}, "queso": {"pos": [-0.27, -2.6, -1], "rot": [40, 180, 0], "escala": 0.7, "opacidad": 0}}}'>
+      <div class="fc-sabor__fondo" aria-hidden="true">Cebolla</div>
+      <span class="fc-sabor__num m3d-reveal">SABOR 08 / 09</span>
+      <h2 class="m3d-reveal">Fuet de <em>cebolla</em></h2>
+      <p class="m3d-texto m3d-texto--grande m3d-reveal">Dulce y sabroso: el fichaje del vermut.</p>
+      <div class="fc-sabor__fila m3d-reveal">
+        <span class="fc-sabor__precio">5,00 €</span>
+        <button class="m3d-boton fc-anadir" data-sabor-id="cebolla">Añadir al pack</button>
+      </div>
+      <img class="fc-sabor__foto m3d-reveal" src="assets/cebolla.jpg" alt="Fuet de cebolla cortado en rodajas" loading="lazy">
+    </section>
+    <section class="m3d-seccion m3d-seccion--der fc-sabor" data-sabor="#e08a2e" style="--sabor:#e08a2e"
+             data-3d='{"opacidad": 0, "pos": [-1.35, 2.8, -1], "escala": 0.7, "objetos": {"texmex": {"pos": [-1.35, 0, 0.2], "rot": [10, -25, 18], "escala": 0.95, "opacidad": 1}, "cebolla": {"pos": [0.27, -2.6, -1], "rot": [40, 180, 0], "escala": 0.7, "opacidad": 0}}}'>
+      <div class="fc-sabor__fondo" aria-hidden="true">Tex-Mex</div>
+      <span class="fc-sabor__num m3d-reveal">SABOR 09 / 09</span>
+      <h2 class="m3d-reveal">Fuet de <em>Tex-Mex</em></h2>
+      <p class="m3d-texto m3d-texto--grande m3d-reveal">Especiado y con su punto de picante.</p>
+      <div class="fc-sabor__fila m3d-reveal">
+        <span class="fc-sabor__precio">5,00 €</span>
+        <button class="m3d-boton fc-anadir" data-sabor-id="texmex">Añadir al pack</button>
+      </div>
+      <img class="fc-sabor__foto m3d-reveal" src="assets/tex-mex.jpg" alt="Fuet de tex-mex cortado en rodajas" loading="lazy">
+    </section>
+    <!-- ARMA TU PACK: configurador interactivo -->
+    <section id="pack" class="m3d-seccion m3d-seccion--centro" data-sabor="#d9a441"
+             data-3d='{"objetos":{"texmex":{"pos":[0,-2.6,-1],"rot":[40,180,0],"escala":0.7,"opacidad":0},"ambiente":{"opacidad":0.6}}}'>
+      <span class="m3d-etiqueta m3d-reveal">Arma tu pack</span>
+      <h2 class="m3d-titulo m3d-reveal">Te lo ponemos fácil: déjate llevar</h2>
+      <p class="m3d-texto m3d-reveal">Elige tus sabores. 6 fuets por 25 €, 10 por 40 € con envío gratis, y a partir de 10 te salen a 4 € cada uno.</p>
+      <div class="fc-builder m3d-reveal">
+        <div class="fc-chips" id="fc-chips"></div>
+        <div class="fc-resumen">
+          <div class="fc-barra"><i id="fc-barra"></i></div>
+          <div class="fc-hitos"><span>0</span><span>6 · 25 €</span><span>10 · 40 € + envío gratis</span></div>
+          <div class="fc-total">
+            <div><b id="fc-precio">0,00 €</b><small id="fc-nota">Añade tu primer fuet</small></div>
+            <a class="m3d-boton m3d-pulso" id="fc-pedir" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PACKS PROPIOS: tres sabores en abanico -->
+    <section id="packs" class="m3d-seccion m3d-seccion--der" data-sabor="#c0392b"
+             data-3d='{"objetos":{"trufa":{"pos":[-2.1,0.55,-0.3],"rot":[10,-20,30],"escala":0.8,"opacidad":1},
+                                  "tomate":{"pos":[-1.5,0,0.1],"rot":[10,-10,12],"escala":0.85,"opacidad":1},
+                                  "hierbas":{"pos":[-0.95,-0.55,0.4],"rot":[10,0,-8],"escala":0.8,"opacidad":1},"ambiente":{"opacidad":0.35}}}'>
+      <span class="m3d-etiqueta m3d-reveal">Packs del club</span>
+      <h2 class="m3d-titulo m3d-reveal">¿No sabes por cuál empezar?</h2>
+      <div class="fc-packs">
+        <article class="m3d-tarjeta m3d-reveal"><span class="fc-sello">Para conocernos</span><h3>Primer Mordisco</h3><p>5 fuets con los imprescindibles del club.</p><span class="m3d-precio">20 €</span></article>
+        <article class="m3d-tarjeta m3d-reveal"><h3>Noche de Tapas</h3><p>6 fuets para compartir: trufa, queso de cabra, tomate, cebolla, ajo y finas hierbas.</p><span class="m3d-precio">25 €</span></article>
+        <article class="m3d-tarjeta m3d-reveal"><h3>Fuego Lento</h3><p>6 fuets con carácter: barbacoa, Tex-Mex, chimichurri y ajo.</p><span class="m3d-precio">25 €</span></article>
+        <article class="m3d-tarjeta m3d-reveal"><h3>De la Huerta</h3><p>6 fuets de tomate, cebolla, finas hierbas y chimichurri.</p><span class="m3d-precio">25 €</span></article>
+        <article class="m3d-tarjeta m3d-reveal"><span class="fc-sello">Envío gratis</span><h3>Club Completo</h3><p>10 fuets: los 9 sabores y repetimos tu favorito.</p><span class="m3d-precio">40 €</span></article>
+        <article class="m3d-tarjeta m3d-reveal"><span class="fc-sello">Envío gratis</span><h3>Gran Selección</h3><p>10 fuets elegidos para la experiencia completa.</p><span class="m3d-precio">40 €</span></article>
+      </div>
+    </section>
+
+    <!-- POR QUÉ: primer plano del fuet clásico -->
+    <section id="porque" class="m3d-seccion m3d-seccion--izq" data-sabor="#d9a441"
+             data-3d='{"opacidad":1,"rot":[18,35,-25],"pos":[1.75,0,0],"escala":1.1,"cam":[0,0.2,5.2],"mira":[0.3,0,0],"luz":1.4,"arco":0.5,
+                       "objetos":{"trufa":{"opacidad":0},"tomate":{"opacidad":0},"hierbas":{"opacidad":0}}}'>
+      <span class="m3d-etiqueta m3d-reveal">Por qué sabe distinto</span>
+      <h2 class="m3d-titulo m3d-reveal">No vendemos cualquier fuet</h2>
+      <ol class="m3d-puntos">
+        <li class="m3d-reveal"><strong>Vic y Girona</strong><span>Elaborado por maestros artesanos en la cuna histórica del fuet.</span></li>
+        <li class="m3d-reveal"><strong>Sin prisas</strong><span>Carnes seleccionadas, especias naturales y curación tradicional.</span></li>
+        <li class="m3d-reveal"><strong>Sabores que no encontrarás en otra tienda</strong><span>Más de 25 referencias, de los clásicos a combinaciones únicas.</span></li>
+        <li class="m3d-reveal"><strong>Packaging ecológico</strong><span>Reciclable y seguro para que llegue perfecto.</span></li>
+      </ol>
+    </section>
+
+    <!-- QUIÉNES SOMOS: pendiente. El usuario pasará el contenido del equipo. -->
+
+    <!-- PREGUNTAS -->
+    <section id="faq" class="m3d-seccion m3d-seccion--centro" data-sabor="#8a7356"
+             data-3d='{"opacidad":0,"pos":[0,2.8,-1],"escala":0.6,"cam":[0,0,6.6],"mira":[0,0,0],"luz":1}'>
+      <span class="m3d-etiqueta m3d-reveal">Preguntas frecuentes</span>
+      <h2 class="m3d-titulo m3d-reveal">Todo lo que quieres saber</h2>
+      <div class="fc-faq m3d-reveal">
+        <details><summary>¿Tenéis alguna oferta?</summary><p>6 fuets por 25 € o 10 fuets por 40 € con envío gratis. A partir de 10 unidades, cada fuet te sale a 4 €.</p></details>
+        <details><summary>¿Cuánto tarda en llegar mi pedido?</summary><p>Lo preparamos al día siguiente de tu compra y la agencia suele entregar en 2 a 5 días laborables, según la zona. Si hay cualquier retraso, te avisamos.</p></details>
+        <details><summary>¿Cómo están elaborados?</summary><p>Con carnes seleccionadas, ingredientes naturales y sin prisas, siguiendo un proceso artesanal y respetando los tiempos de curación tradicionales.</p></details>
+        <details><summary>¿Cómo conservo el fuet?</summary><p>En un lugar fresco y ventilado, fuera de la nevera si no hace demasiado calor. Una vez abierto, envuélvelo en papel de cocina o cuélgalo para que mantenga su textura y sabor.</p></details>
+        <details><summary>¿El packaging es ecológico?</summary><p>Sí: ecológico, reciclable y seguro para proteger el producto durante el transporte.</p></details>
+        <details><summary>¿Cuántos sabores tenéis?</summary><p>Más de 25. Algunos se agotan y no siempre los verás en la tienda: si buscas uno que no está, escríbenos.</p></details>
+      </div>
+    </section>
+
+    <!-- CIERRE -->
+    <section id="cierre" class="m3d-seccion m3d-seccion--centro m3d-seccion--abajo" data-sabor="#d9a441"
+             data-3d='{"opacidad":1,"rot":[0,0,-10],"pos":[0,1.15,0],"escala":0.62,"cam":[0,0,6.6],"mira":[0,0,0],"luz":1.2,"arco":0.4,
+                       "objetos":{"logo":{"pos":[0,0.25,0.3],"rot":[0,0,0],"escala":0.38,"opacidad":1},"ambiente":{"opacidad":0.6}}}'>
+      <span class="m3d-etiqueta m3d-reveal">Únete al club</span>
+      <h2 class="m3d-titulo m3d-titulo--xl m3d-reveal">1 solo sabor no es suficiente</h2>
+      <p class="m3d-texto m3d-texto--grande m3d-reveal">Atención al cliente 24 h · Escríbenos y te ayudamos a elegir.</p>
+      <div class="m3d-botones m3d-reveal" style="justify-content:center">
+        <a class="m3d-boton m3d-pulso" href="#pack">Arma tu pack</a>
+        <a class="m3d-boton m3d-boton--fantasma" href="https://wa.me/34600000000" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="m3d-pie">
+    <nav>
+      <a href="#sabores">Sabores</a>
+      <a href="#pack">Arma tu pack</a>
+      <a href="#packs">Packs</a>
+      <a href="#faq">Preguntas</a>
+    </nav>
+    <div>Fuet Club · <a href="tel:600000000">600 000 000</a> · <a href="mailto:hola@fuetclub.es">hola@fuetclub.es</a> · Atención 24 h</div>
+  </footer>
+
+  <div class="fc-borrador">Borrador · contacto de ejemplo</div>
+
+  <script>
+  (() => {
+    const SABORES = [{"id": "trufa", "nombre": "Trufa", "foto": "trufa"}, {"id": "tomate", "nombre": "Tomate", "foto": "tomate"}, {"id": "ajo", "nombre": "Ajo", "foto": "ajo"}, {"id": "chimichurri", "nombre": "Chimichurri", "foto": "chimichurri"}, {"id": "hierbas", "nombre": "Finas hierbas", "foto": "finas-hierbas"}, {"id": "barbacoa", "nombre": "Barbacoa", "foto": "barbacoa"}, {"id": "queso", "nombre": "Queso de cabra", "foto": "queso-cabra"}, {"id": "cebolla", "nombre": "Cebolla", "foto": "cebolla"}, {"id": "texmex", "nombre": "Tex-Mex", "foto": "tex-mex"}];
+    const TEL = '34600000000'; // ejemplo
+    const cant = Object.fromEntries(SABORES.map(s => [s.id, 0]));
+    const chips = document.getElementById('fc-chips');
+    chips.innerHTML = SABORES.map(s => `<div class="fc-chip" data-id="${s.id}"><img src="assets/${s.foto}.jpg" alt=""><strong>${s.nombre}</strong>
+      <div class="fc-ctrl"><button type="button" data-d="-1" aria-label="Quitar ${s.nombre}">−</button><output>0</output><button type="button" data-d="1" aria-label="Añadir ${s.nombre}">+</button></div></div>`).join('');
+    const eur = n => n.toFixed(2).replace('.', ',') + ' €';
+    function precio(n) { if (n >= 10) return 4 * n; if (n >= 6) return 25 + 5 * (n - 6); if (n === 5) return 20; return 5 * n; }
+    function pinta() {
+      const n = Object.values(cant).reduce((a, b) => a + b, 0), p = precio(n);
+      chips.querySelectorAll('.fc-chip').forEach(c => { const v = cant[c.dataset.id]; c.querySelector('output').textContent = v; c.classList.toggle('activo', v > 0); });
+      document.getElementById('fc-barra').style.width = Math.min(100, n * 10) + '%';
+      document.getElementById('fc-precio').textContent = eur(p);
+      let nota = n === 0 ? 'Añade tu primer fuet' : n < 6 ? `${n} fuet${n > 1 ? 's' : ''} · te faltan ${6 - n} para el pack de 6 a 25 €`
+        : n < 10 ? `${n} fuets · con ${10 - n} más llegas a 10 por 40 € y envío gratis` : `${n} fuets a 4 € · envío gratis 🎉`;
+      if (n === 9) nota = '¡Por el mismo precio te llevas 10! Añade uno más';
+      document.getElementById('fc-nota').textContent = nota;
+      const lista = SABORES.filter(s => cant[s.id]).map(s => `${cant[s.id]} x Fuet de ${s.nombre}`).join('\n');
+      document.getElementById('fc-pedir').href = `https://wa.me/${TEL}?text=${encodeURIComponent('Hola Fuet Club, quiero este pack:\n' + lista + '\nTotal: ' + eur(p))}`;
+    }
+    chips.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const id = b.closest('.fc-chip').dataset.id;
+      cant[id] = Math.max(0, cant[id] + Number(b.dataset.d)); pinta(); });
+    document.querySelectorAll('.fc-anadir').forEach(b => b.addEventListener('click', () => {
+      cant[b.dataset.saborId]++; pinta(); b.classList.add('ok'); b.textContent = '✓ Añadido (' + cant[b.dataset.saborId] + ')';
+      setTimeout(() => { b.classList.remove('ok'); b.textContent = 'Añadir al pack'; }, 1600); }));
+    pinta();
+    // color de fondo según el sabor en pantalla
+    const raiz = document.documentElement;
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) raiz.style.setProperty('--sabor', e.target.dataset.sabor); }), { rootMargin: '-45% 0px -45% 0px' });
+    document.querySelectorAll('[data-sabor]').forEach(s => io.observe(s));
+  })();
+  </script>
+
+  <script type="module" src="motor-3d/motor3d.js"></script>
+</body>
+</html>

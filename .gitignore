@@ -1,0 +1,8 @@
+generacion/
+original/*
+!original/captura-escritorio.png
+!original/captura-movil.png
+*.md
+extraccion.json
+branding.json
+web-lista.zip
