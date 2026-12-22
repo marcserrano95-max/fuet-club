@@ -35,6 +35,14 @@
     }
     h1, h2, h3 { font-weight: 400; letter-spacing: .01em; text-transform: uppercase; }
 
+    /* Texto explicativo: tono crema (distinto del blanco de los títulos) y palabras clave en dorado */
+    :root { --fc-crema: #e6d3ae; }
+    .m3d-texto { color: var(--fc-crema); text-shadow: 0 2px 14px rgba(0,0,0,.55); }
+    .m3d-texto strong, .m3d-puntos strong { color: var(--m3d-acento); font-weight: 600; }
+    .m3d-puntos span { color: var(--fc-crema); }
+    .m3d-seccion > .m3d-texto:not(.m3d-texto--grande) { border-left: 3px solid var(--m3d-acento); padding-left: 1rem; }
+    .fc-faq p { color: var(--fc-crema); }
+
     /* Luz de fondo que cambia de color con cada sabor (va detrás del 3D) */
     .fc-glow { position: fixed; inset: -10%; z-index: -1; pointer-events: none; transition: background 1.2s ease;
       background: radial-gradient(ellipse 50% 45% at 72% 48%, color-mix(in srgb, var(--sabor) 34%, transparent), transparent 70%),
@@ -72,6 +80,16 @@
     .fc-sabor__num { font-family: var(--m3d-fuente-titulos); font-size: 1.1rem; color: var(--sabor); letter-spacing: .2em; }
     .fc-sabor h2 { font-size: clamp(2.6rem, 6vw, 5.2rem); margin: .2em 0 .3em; }
     .fc-sabor h2 em { font-style: normal; color: var(--sabor); }
+    .fc-sabor__lema { font-size: clamp(1.15rem, 1.7vw, 1.45rem); font-weight: 600; color: var(--sabor); margin: 0 0 .8rem;
+      filter: brightness(1.25); text-shadow: 0 2px 14px rgba(0,0,0,.6); }
+    .fc-sabor__desc { max-width: 30rem; margin: 0; padding: .9rem 1.1rem; font-size: clamp(1rem, 1.2vw, 1.1rem); line-height: 1.55;
+      color: var(--fc-crema); background: rgba(15,11,8,.55); border-left: 3px solid var(--sabor); border-radius: 0 .9rem .9rem 0;
+      backdrop-filter: blur(8px); }
+    .fc-sabor__desc strong { color: var(--sabor); filter: brightness(1.3); font-weight: 600; }
+    .fc-maridaje { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .9rem; }
+    .fc-maridaje small { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; opacity: .7; margin-right: .2rem; }
+    .fc-maridaje span { font-size: .85rem; padding: .25rem .7rem; border-radius: 99px;
+      border: 1px solid color-mix(in srgb, var(--sabor) 60%, transparent); background: color-mix(in srgb, var(--sabor) 14%, rgba(15,11,8,.5)); }
     .fc-sabor__fila { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.2rem; }
     .fc-sabor__precio { font-family: var(--m3d-fuente-titulos); font-size: 2.2rem; }
     .fc-sabor__foto { margin-top: 1.4rem; width: min(100%, 22rem); aspect-ratio: 3/2; object-fit: cover; border-radius: 1.2rem;
@@ -197,8 +215,8 @@
                        "objetos":{"logo":{"pos":[2.2,1.35,-0.8],"rot":[0,-20,0],"escala":0.42,"opacidad":1},"ambiente":{"opacidad":0.5}}}'>
       <span class="m3d-etiqueta m3d-reveal">Bienvenido, FuetLover</span>
       <h2 class="m3d-titulo m3d-reveal">El fuet de siempre, con otro carácter</h2>
-      <p class="m3d-texto m3d-reveal">Elaborado en las casas de maestros artesanos de Vic y Girona, la cuna del fuet: carnes seleccionadas, especias naturales y los tiempos de curación de toda la vida. Lo nuevo son los sabores.</p>
-      <p class="m3d-texto m3d-reveal">Más de 25 sabores. Sabores únicos, texturas perfectas, para amantes de la buena mesa.</p>
+      <p class="m3d-texto m3d-reveal">Elaborado en las casas de <strong>maestros artesanos de Vic y Girona</strong>, la cuna del fuet: carnes seleccionadas, especias naturales y los tiempos de curación de toda la vida. Lo nuevo son <strong>los sabores</strong>.</p>
+      <p class="m3d-texto m3d-reveal"><strong>Más de 25 sabores.</strong> Sabores únicos, texturas perfectas, para amantes de la buena mesa.</p>
       <div class="m3d-botones m3d-reveal"><a class="m3d-boton" href="#sabores">Ver los sabores</a></div>
     </section>
     <section id="sabores" class="m3d-seccion m3d-seccion--der fc-sabor" data-sabor="#8a7356" style="--sabor:#8a7356"
@@ -206,10 +224,9 @@
       <div class="fc-sabor__fondo" aria-hidden="true">Trufa</div>
       <span class="fc-sabor__num m3d-reveal">SABOR 01 / 09</span>
       <h2 class="m3d-reveal">Fuet de <em>trufa</em></h2>
-      <p class="m3d-texto m3d-texto--grande m3d-reveal">El más elegante del club. Para paladares que lo quieren todo.</p>
-      <div class="fc-sabor__fila m3d-reveal">
-        <span class="fc-sabor__precio">5,00 €</span>
-        <button class="m3d-boton fc-anadir" data-sabor-id="trufa">Añadir al pack</button>
+      <p class="fc-sabor__lema m3d-reveal">El más elegante del club.</p>
+      <p class="fc-sabor__desc m3d-reveal">Ese aroma profundo de <strong>trufa</strong> que llena la boca desde la primera rodaja. Saca unas lonchas y cualquier cena parece de restaurante.</p>
+      <div class="fc-maridaje m3d-reveal"><small>Ideal con</small><span>Vino tinto</span><span>Queso curado</span><span>Cena especial</span></div>Añadir al pack</button>
       </div>
       <img class="fc-sabor__foto m3d-reveal" src="assets/trufa.jpg" alt="Fuet de trufa cortado en rodajas" loading="lazy">
     </section>
@@ -218,10 +235,9 @@
       <div class="fc-sabor__fondo" aria-hidden="true">Tomate</div>
       <span class="fc-sabor__num m3d-reveal">SABOR 02 / 09</span>
       <h2 class="m3d-reveal">Fuet de <em>tomate</em></h2>
-      <p class="m3d-texto m3d-texto--grande m3d-reveal">Fresco y mediterráneo: el rey del picoteo.</p>
-      <div class="fc-sabor__fila m3d-reveal">
-        <span class="fc-sabor__precio">5,00 €</span>
-        <button class="m3d-boton fc-anadir" data-sabor-id="tomate">Añadir al pack</button>
+      <p class="fc-sabor__lema m3d-reveal">Fresco y mediterráneo: el rey del picoteo.</p>
+      <p class="fc-sabor__desc m3d-reveal">Todo el sabor del <strong>tomate</strong> en un fuet jugoso y curado sin prisas. Es el primero que desaparece de la tabla en el aperitivo.</p>
+      <div class="fc-maridaje m3d-reveal"><small>Ideal con</small><span>Pan con tomate</span><span>Cerveza fría</span><span>Aperitivo</span></div>Añadir al pack</button>
       </div>
       <img class="fc-sabor__foto m3d-reveal" src="assets/tomate.jpg" alt="Fuet de tomate cortado en rodajas" loading="lazy">
     </section>
@@ -230,10 +246,9 @@
       <div class="fc-sabor__fondo" aria-hidden="true">Ajo</div>
       <span class="fc-sabor__num m3d-reveal">SABOR 03 / 09</span>
       <h2 class="m3d-reveal">Fuet de <em>ajo</em></h2>
-      <p class="m3d-texto m3d-texto--grande m3d-reveal">Para los que no se andan con rodeos.</p>
-      <div class="fc-sabor__fila m3d-reveal">
-        <span class="fc-sabor__precio">5,00 €</span>
-        <button class="m3d-boton fc-anadir" data-sabor-id="ajo">Añadir al pack</button>
+      <p class="fc-sabor__lema m3d-reveal">Para los que no se andan con rodeos.</p>
+      <p class="fc-sabor__desc m3d-reveal">Sabor potente a <strong>ajo</strong>, de los de toda la vida, que se queda contigo. El favorito de los que siempre piden «una rodaja más».</p>
+      <div class="fc-maridaje m3d-reveal"><small>Ideal con</small><span>Pan de pueblo</span><span>Vino tinto</span><span>Bocadillo</span></div>Añadir al pack</button>
       </div>
       <img class="fc-sabor__foto m3d-reveal" src="assets/ajo.jpg" alt="Fuet de ajo cortado en rodajas" loading="lazy">
     </section>
@@ -242,10 +257,9 @@
       <div class="fc-sabor__fondo" aria-hidden="true">Chimichurri</div>
       <span class="fc-sabor__num m3d-reveal">SABOR 04 / 09</span>
       <h2 class="m3d-reveal">Fuet de <em>chimichurri</em></h2>
-      <p class="m3d-texto m3d-texto--grande m3d-reveal">Un viaje directo a la parrilla.</p>
-      <div class="fc-sabor__fila m3d-reveal">
-        <span class="fc-sabor__precio">5,00 €</span>
-        <button class="m3d-boton fc-anadir" data-sabor-id="chimichurri">Añadir al pack</button>
+      <p class="fc-sabor__lema m3d-reveal">Un viaje directo a la parrilla.</p>
+      <p class="fc-sabor__desc m3d-reveal">Hierbas, especias y el toque argentino del <strong>chimichurri</strong> en cada rodaja. Diferente, fresco y muy difícil de dejar.</p>
+      <div class="fc-maridaje m3d-reveal"><small>Ideal con</small><span>Barbacoa</span><span>Cerveza</span><span>Tapeo con amigos</span></div>Añadir al pack</button>
       </div>
       <img class="fc-sabor__foto m3d-reveal" src="assets/chimichurri.jpg" alt="Fuet de chimichurri cortado en rodajas" loading="lazy">
     </section>
@@ -254,10 +268,9 @@
       <div class="fc-sabor__fondo" aria-hidden="true">Finas hierbas</div>
       <span class="fc-sabor__num m3d-reveal">SABOR 05 / 09</span>
       <h2 class="m3d-reveal">Fuet de <em>finas hierbas</em></h2>
-      <p class="m3d-texto m3d-texto--grande m3d-reveal">Aroma de monte en cada rodaja.</p>
-      <div class="fc-sabor__fila m3d-reveal">
-        <span class="fc-sabor__precio">5,00 €</span>
-        <button class="m3d-boton fc-anadir" data-sabor-id="hierbas">Añadir al pack</button>
+      <p class="fc-sabor__lema m3d-reveal">Aroma de monte en cada rodaja.</p>
+      <p class="fc-sabor__desc m3d-reveal">Una mezcla de <strong>hierbas aromáticas</strong> que perfuma sin tapar el sabor del fuet. Suave, natural y fácil de querer para toda la familia.</p>
+      <div class="fc-maridaje m3d-reveal"><small>Ideal con</small><span>Vino blanco</span><span>Picnic</span><span>Tabla de embutidos</span></div>Añadir al pack</button>
       </div>
       <img class="fc-sabor__foto m3d-reveal" src="assets/finas-hierbas.jpg" alt="Fuet de finas hierbas cortado en rodajas" loading="lazy">
     </section>
@@ -266,10 +279,9 @@
       <div class="fc-sabor__fondo" aria-hidden="true">Barbacoa</div>
       <span class="fc-sabor__num m3d-reveal">SABOR 06 / 09</span>
       <h2 class="m3d-reveal">Fuet de <em>barbacoa</em></h2>
-      <p class="m3d-texto m3d-texto--grande m3d-reveal">Ahumado, intenso y con carácter.</p>
-      <div class="fc-sabor__fila m3d-reveal">
-        <span class="fc-sabor__precio">5,00 €</span>
-        <button class="m3d-boton fc-anadir" data-sabor-id="barbacoa">Añadir al pack</button>
+      <p class="fc-sabor__lema m3d-reveal">Ahumado, intenso y con carácter.</p>
+      <p class="fc-sabor__desc m3d-reveal">El sabor <strong>ahumado</strong> de la barbacoa en un fuet curado: tostado, con un punto dulce y mucha fuerza. Para los que buscan algo potente.</p>
+      <div class="fc-maridaje m3d-reveal"><small>Ideal con</small><span>Cerveza tostada</span><span>Partido en el sofá</span><span>Picoteo</span></div>Añadir al pack</button>
       </div>
       <img class="fc-sabor__foto m3d-reveal" src="assets/barbacoa.jpg" alt="Fuet de barbacoa cortado en rodajas" loading="lazy">
     </section>
@@ -278,10 +290,9 @@
       <div class="fc-sabor__fondo" aria-hidden="true">Queso de cabra</div>
       <span class="fc-sabor__num m3d-reveal">SABOR 07 / 09</span>
       <h2 class="m3d-reveal">Fuet de <em>queso de cabra</em></h2>
-      <p class="m3d-texto m3d-texto--grande m3d-reveal">Suave, cremoso y peligrosamente adictivo.</p>
-      <div class="fc-sabor__fila m3d-reveal">
-        <span class="fc-sabor__precio">5,00 €</span>
-        <button class="m3d-boton fc-anadir" data-sabor-id="queso">Añadir al pack</button>
+      <p class="fc-sabor__lema m3d-reveal">Suave, cremoso y peligrosamente adictivo.</p>
+      <p class="fc-sabor__desc m3d-reveal">La cremosidad del <strong>queso de cabra</strong> con el fuet de siempre. Convence hasta al que dice que «a mí solo me gusta el normal».</p>
+      <div class="fc-maridaje m3d-reveal"><small>Ideal con</small><span>Vino blanco</span><span>Mermelada</span><span>Tabla de quesos</span></div>Añadir al pack</button>
       </div>
       <img class="fc-sabor__foto m3d-reveal" src="assets/queso-cabra.jpg" alt="Fuet de queso de cabra cortado en rodajas" loading="lazy">
     </section>
@@ -290,10 +301,9 @@
       <div class="fc-sabor__fondo" aria-hidden="true">Cebolla</div>
       <span class="fc-sabor__num m3d-reveal">SABOR 08 / 09</span>
       <h2 class="m3d-reveal">Fuet de <em>cebolla</em></h2>
-      <p class="m3d-texto m3d-texto--grande m3d-reveal">Dulce y sabroso: el fichaje del vermut.</p>
-      <div class="fc-sabor__fila m3d-reveal">
-        <span class="fc-sabor__precio">5,00 €</span>
-        <button class="m3d-boton fc-anadir" data-sabor-id="cebolla">Añadir al pack</button>
+      <p class="fc-sabor__lema m3d-reveal">Dulce y sabroso: el fichaje del vermut.</p>
+      <p class="fc-sabor__desc m3d-reveal">El dulzor de la <strong>cebolla</strong> con el punto salado del curado. Un equilibrio que engancha y siempre pide otra rodaja.</p>
+      <div class="fc-maridaje m3d-reveal"><small>Ideal con</small><span>Vermut</span><span>Encurtidos</span><span>Domingo al mediodía</span></div>Añadir al pack</button>
       </div>
       <img class="fc-sabor__foto m3d-reveal" src="assets/cebolla.jpg" alt="Fuet de cebolla cortado en rodajas" loading="lazy">
     </section>
@@ -302,10 +312,9 @@
       <div class="fc-sabor__fondo" aria-hidden="true">Tex-Mex</div>
       <span class="fc-sabor__num m3d-reveal">SABOR 09 / 09</span>
       <h2 class="m3d-reveal">Fuet de <em>Tex-Mex</em></h2>
-      <p class="m3d-texto m3d-texto--grande m3d-reveal">Especiado y con su punto de picante.</p>
-      <div class="fc-sabor__fila m3d-reveal">
-        <span class="fc-sabor__precio">5,00 €</span>
-        <button class="m3d-boton fc-anadir" data-sabor-id="texmex">Añadir al pack</button>
+      <p class="fc-sabor__lema m3d-reveal">Especiado y con su punto de picante.</p>
+      <p class="fc-sabor__desc m3d-reveal">Especias de estilo mexicano y un <strong>picante</strong> que se nota sin quemar. Para animar el picoteo y sorprender a la mesa.</p>
+      <div class="fc-maridaje m3d-reveal"><small>Ideal con</small><span>Cerveza</span><span>Nachos</span><span>Noche de amigos</span></div>Añadir al pack</button>
       </div>
       <img class="fc-sabor__foto m3d-reveal" src="assets/tex-mex.jpg" alt="Fuet de tex-mex cortado en rodajas" loading="lazy">
     </section>
@@ -314,7 +323,7 @@
              data-3d='{"objetos":{"texmex":{"pos":[0,-2.6,-1],"rot":[40,180,0],"escala":0.7,"opacidad":0},"ambiente":{"opacidad":0.6}}}'>
       <span class="m3d-etiqueta m3d-reveal">Arma tu pack</span>
       <h2 class="m3d-titulo m3d-reveal">Te lo ponemos fácil: déjate llevar</h2>
-      <p class="m3d-texto m3d-reveal">Elige tus sabores. 6 fuets por 25 €, 10 por 40 € con envío gratis, y a partir de 10 te salen a 4 € cada uno.</p>
+      <p class="m3d-texto m3d-reveal">Elige tus sabores. <strong>6 fuets por 25 €</strong>, <strong>10 por 40 € con envío gratis</strong>, y a partir de 10 te salen a 4 € cada uno.</p>
       <div class="fc-builder m3d-reveal">
         <div class="fc-chips" id="fc-chips"></div>
         <div class="fc-resumen">
@@ -382,7 +391,7 @@
                        "objetos":{"logo":{"pos":[0,0.25,0.3],"rot":[0,0,0],"escala":0.38,"opacidad":1},"ambiente":{"opacidad":0.6}}}'>
       <span class="m3d-etiqueta m3d-reveal">Únete al club</span>
       <h2 class="m3d-titulo m3d-titulo--xl m3d-reveal">1 solo sabor no es suficiente</h2>
-      <p class="m3d-texto m3d-texto--grande m3d-reveal">Atención al cliente 24 h · Escríbenos y te ayudamos a elegir.</p>
+      <p class="m3d-texto m3d-texto--grande m3d-reveal"><strong>Atención al cliente 24 h</strong> · Escríbenos y te ayudamos a elegir.</p>
       <div class="m3d-botones m3d-reveal" style="justify-content:center">
         <a class="m3d-boton m3d-pulso" href="#pack">Arma tu pack</a>
         <a class="m3d-boton m3d-boton--fantasma" href="https://wa.me/34600000000" target="_blank" rel="noopener">WhatsApp</a>
